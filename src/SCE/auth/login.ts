@@ -4,41 +4,12 @@ import { config } from "../config/env";
 export async function login(page: Page) {
   await page.goto(config.url);
 
-  await page
-    .getByRole("button", {
-      name: "Iniciar sesión",
-    })
-    .click();
+  await page.getByTitle("Cloud Identities").click();
 
-  await page
-    .getByRole("link", {
-      name: "Sign in with Andreani",
-    })
-    .click();
+  await page.locator('[data-test-id="login-username"]').click();
 
-  await page
-    .getByRole("textbox", { name: "someone@example.com" })
-    .fill(config.user);
-
-  await page
-    .getByRole("button", {
-      name: "Next",
-    })
-    .click();
-
-  await page
-    .getByRole("textbox", { name: "Enter the password for phe@" })
-    .fill(config.password);
-
-  await page
-    .getByRole("button", {
-      name: "Sign in",
-    })
-    .click();
-
-  await page
-    .getByRole("button", {
-      name: "Yes",
-    })
-    .click();
+  await page.locator('[data-test-id="login-username"]').fill(config.user);
+  await page.locator('[data-test-id="login-password"]').click();
+  await page.locator('[data-test-id="login-password"]').fill(config.password);
+  await page.locator('[data-test-id="login-signin-button"]').click();
 }
